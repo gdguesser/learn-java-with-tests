@@ -5,7 +5,7 @@ A TDD (test-driven development) course for Java, inspired by [Learn Go with Test
 The idea is the same: you learn Java **by writing tests first**. Every chapter is a tiny,
 self-contained package. You read the failing test, implement the minimum code to make it pass,
 then refactor. The feedback loop is as fast as your test runner — no app to boot, no framework
-magic, just `gradle test`.
+magic, just `./gradlew test`.
 
 ## How to use this course
 
@@ -30,10 +30,85 @@ gradle test --tests "hello.*"
 Practising this way builds the skills that make you fast at designing testable, well-factored
 code — whether you're studying for interviews or shipping a real codebase.
 
+## Getting started
+
+You need exactly two things: **JDK 21** and **git**. The Gradle wrapper does the rest — no
+separate Gradle install.
+
+### 1. Install JDK 21
+
+Check what you have:
+
+```bash
+java -version   # must say 21.x
+```
+
+No Java, or an older version? Pick one:
+
+- **SDKMAN** (Linux/macOS, universal): `sdk install java`
+- **Homebrew** (macOS): `brew install --cask temurin`
+- **Windows**: `winget install EclipseAdoptium.Temurin.21.JDK`
+- **IntelliJ IDEA** can download and manage a JDK for you from its project settings.
+
+### 2. Clone and run the whole course
+
+```bash
+git clone https://github.com/gdguesser/learn-java-with-tests.git
+cd learn-java-with-tests
+./gradlew test
+```
+
+The first run downloads Gradle and the dependencies, so give it a few minutes. You should end
+with **BUILD SUCCESSFUL** and all tests green. On Windows use `.\gradlew.bat test` (or run the
+tests from your IDE).
+
+### 3. Run just one chapter
+
+```bash
+./gradlew test --tests "hello.*"
+```
+
+Every chapter README says "Run it" with the same shape — `gradle test --tests "<package>.*"`.
+Wherever you see `gradle test`, the wrapper's `./gradlew test` does the same thing without you
+installing Gradle.
+
+### 4. How the files map to chapters
+
+- `src/main/java/<chapter>/` — the reference solution for that chapter.
+- `src/test/java/<chapter>/` — the tests. They are the _spec_: the RED, the proofs.
+- `src/main/java/<chapter>/README.md` — the walkthrough to follow.
+
+### 5. Practice it like a kata
+
+The loop only trains you if _you_ write the code. Two ways to use the repo:
+
+- **First pass:** follow each README, typing the tests and classes yourself. When a chapter is
+  done, compare against the reference: `git diff src/main/java/<chapter>`. Your code doesn't
+  need to match — it needs to pass the same tests.
+- **Later passes (re-typing a chapter clean):** reset the solution first so you can't peek —
+  `git checkout -- src/main/java/<chapter>` wipes it back to nothing on its own branch, or keep
+  a `practice` branch that you `git reset` between sessions. The tests stay either way.
+
+### 6. Editors
+
+Any editor works; the project is a plain Gradle Java build (no Spring, no plugins):
+
+- **VS Code** — install the "Extension Pack for Java", open the folder, and use the **Gradle
+  for Java** side panel to run tests and see failures inline.
+- **IntelliJ IDEA Community** — open the `build.gradle` as a project; tests run from the gutter.
+
+### Troubleshooting
+
+| Symptom                                                         | Fix                                                              |
+| --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `gradle: command not found`                                     | Use `./gradlew ...` (the wrapper needs no Gradle install)        |
+| Gradle toolchain error / `Unsupported class file major version` | Your JDK isn't 21 — `java -version`, then install JDK 21 (above) |
+| First `./gradlew test` is slow                                  | Normal; it's downloading Gradle + JUnit the first time           |
+| `Could not resolve foo` / certificate errors in CI-like envs    | You're offline or behind a proxy — mavenCentral needs a network  |
+
 ## Requirements
 
-- JDK 21+
-- Gradle 8+ (or use your IDE's built-in runner)
+- JDK 21
 - No frameworks, no Spring, no web server. Just JUnit 5 and plain Java.
 
 ## Chapters
