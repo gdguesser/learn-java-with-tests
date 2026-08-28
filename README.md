@@ -14,7 +14,10 @@ magic, just `gradle test`.
    - Write a failing test → run it → watch it fail (**RED**)
    - Write the minimum code to make it pass (**GREEN**)
    - Clean up the code, keeping the tests green (**REFACTOR**)
-3. Run the tests.
+3. **Type the code yourself.** Every chapter is a kata: the README walks you through failing
+   runs first, then the code that makes them pass. The finished classes in `src/main` are the
+   _reference solution_ — use them to compare once you've done the steps, not before.
+4. Run the tests.
 
 ```bash
 # run every chapter
@@ -35,26 +38,26 @@ code — whether you're studying for interviews or shipping a real codebase.
 
 ## Chapters
 
-| # | Package      | Katas | You'll learn |
-|---|--------------|-------|--------------|
-| 01 | `hello`        | Greeting | Your first test, `@Test`, `assertEquals`, `@DisplayName` |
-| 02 | `integers`     | Adder | `assertEquals`, parameterized tests (`@ParameterizedTest`, `@CsvSource`) |
-| 03 | `iteration`    | Repeater | Loops, `StringBuilder`, refactoring to `String.repeat` |
-| 04 | `collections`  | Sum, SumAll | `List`, `List.of`, enhanced for-loop, streams refactor |
-| 05 | `structs`      | Rectangle/Circle/Triangle | Records, methods on records, `assertEquals` with delta |
-| 06 | `interfaces`   | Shape + AreaTable | Interfaces, polymorphism, `String.format` |
-| 07 | `maps`         | WordCount | `Map`, `HashMap`, `merge`, streams `groupingBy` refactor |
-| 08 | `streams`      | Numbers | `filter`, `map`, reduce/`sum`, `toList` |
-| 09 | `optionals`    | PhoneBook | `Optional`, `orElse`, `orElseThrow`, `isPresent` |
-| 10 | `exceptions`   | Calculator, IntParser | `assertThrows`, `assertAll`, checked vs unchecked |
-| 11 | `di`           | Greeter/Application | Constructor injection, `@FunctionalInterface`, composition root |
-| 12 | `mocking`      | Countdown | Hand-rolled fakes & spies, testing the choreography not the wait |
-| 13 | `concurrency`  | WebsiteChecker | `ExecutorService`, `CompletableFuture`, virtual threads, submit-then-join |
-| 14 | `select`       | Racer | `CompletableFuture.anyOf`, timeouts that fail loudly |
-| 15 | `sync`         | Counter, Cache | `synchronized`, `LongAdder`, `ConcurrentHashMap`, data races |
-| 16 | `reflection`   | ObjectRenderer | `Class`, `Field`, `Method` — reflection for frameworks, not you |
-| 17 | `webserver`    | Router + NotesServer | JDK `HttpServer`/`HttpClient`, I/O at the edge, port-0 integration test |
-| 18 | `assertj`      | Cart | Fluent assertions, `extracting`, `assertThatThrownBy` |
+| #   | Package       | Katas                     | You'll learn                                                              |
+| --- | ------------- | ------------------------- | ------------------------------------------------------------------------- |
+| 01  | `hello`       | Greeting                  | Your first test, `@Test`, `assertEquals`, `@DisplayName`                  |
+| 02  | `integers`    | Adder                     | `assertEquals`, parameterized tests (`@ParameterizedTest`, `@CsvSource`)  |
+| 03  | `iteration`   | Repeater                  | Loops, `StringBuilder`, refactoring to `String.repeat`                    |
+| 04  | `collections` | Sum, SumAll               | `List`, `List.of`, enhanced for-loop, streams refactor                    |
+| 05  | `structs`     | Rectangle/Circle/Triangle | Records, methods on records, `assertEquals` with delta                    |
+| 06  | `interfaces`  | Shape + AreaTable         | Interfaces, polymorphism, `String.format`                                 |
+| 07  | `maps`        | WordCount                 | `Map`, `HashMap`, `merge`, streams `groupingBy` refactor                  |
+| 08  | `streams`     | Numbers                   | `filter`, `map`, reduce/`sum`, `toList`                                   |
+| 09  | `optionals`   | PhoneBook                 | `Optional`, `orElse`, `orElseThrow`, `isPresent`                          |
+| 10  | `exceptions`  | Calculator, IntParser     | `assertThrows`, `assertAll`, checked vs unchecked                         |
+| 11  | `di`          | Greeter/Application       | Constructor injection, `@FunctionalInterface`, composition root           |
+| 12  | `mocking`     | Countdown                 | Hand-rolled fakes & spies, testing the choreography not the wait          |
+| 13  | `concurrency` | WebsiteChecker            | `ExecutorService`, `CompletableFuture`, virtual threads, submit-then-join |
+| 14  | `select`      | Racer                     | `CompletableFuture.anyOf`, timeouts that fail loudly                      |
+| 15  | `sync`        | Counter, Cache            | `synchronized`, `LongAdder`, `ConcurrentHashMap`, data races              |
+| 16  | `reflection`  | ObjectRenderer            | `Class`, `Field`, `Method` — reflection for frameworks, not you           |
+| 17  | `webserver`   | Router + NotesServer      | JDK `HttpServer`/`HttpClient`, I/O at the edge, port-0 integration test   |
+| 18  | `assertj`     | Cart                      | Fluent assertions, `extracting`, `assertThatThrownBy`                     |
 
 They can be read in any order; each chapter is self-contained. Chapters 01–04 are the language
 basics, 05–07 build data + behaviour (records → interfaces → maps), and 08–12 are where the
@@ -67,17 +70,17 @@ loop with a real HTTP server, and 18 gives the test suite a nicer voice.
 You can work through this course completely standalone. If you are also familiar with the
 original, the table below maps its chapters onto this course so you can jump straight in:
 
-| Learn Go with Tests | Here |
-|---------------------|------|
-| Hello, world        | 01 `hello` |
-| Integers            | 02 `integers` |
-| Iteration           | 03 `iteration` |
-| Arrays & slices     | 04 `collections` |
-| Structs, methods & interfaces | 05-06 `structs`, `interfaces` |
-| Maps                | 07 `maps` |
-| (Not in the original) | 08-12 (modern Java: streams, `Optional`, exceptions, DI, mocking) |
-| Concurrency         | 13-15 `concurrency`, `select`, `sync` |
-| (Not in the original) | 16-18 (reflection, JDK HTTP server, AssertJ) |
+| Learn Go with Tests           | Here                                                              |
+| ----------------------------- | ----------------------------------------------------------------- |
+| Hello, world                  | 01 `hello`                                                        |
+| Integers                      | 02 `integers`                                                     |
+| Iteration                     | 03 `iteration`                                                    |
+| Arrays & slices               | 04 `collections`                                                  |
+| Structs, methods & interfaces | 05-06 `structs`, `interfaces`                                     |
+| Maps                          | 07 `maps`                                                         |
+| (Not in the original)         | 08-12 (modern Java: streams, `Optional`, exceptions, DI, mocking) |
+| Concurrency                   | 13-15 `concurrency`, `select`, `sync`                             |
+| (Not in the original)         | 16-18 (reflection, JDK HTTP server, AssertJ)                      |
 
 ## Roadmap
 
