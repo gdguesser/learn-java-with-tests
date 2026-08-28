@@ -49,10 +49,18 @@ code — whether you're studying for interviews or shipping a real codebase.
 | 10 | `exceptions`   | Calculator, IntParser | `assertThrows`, `assertAll`, checked vs unchecked |
 | 11 | `di`           | Greeter/Application | Constructor injection, `@FunctionalInterface`, composition root |
 | 12 | `mocking`      | Countdown | Hand-rolled fakes & spies, testing the choreography not the wait |
+| 13 | `concurrency`  | WebsiteChecker | `ExecutorService`, `CompletableFuture`, virtual threads, submit-then-join |
+| 14 | `select`       | Racer | `CompletableFuture.anyOf`, timeouts that fail loudly |
+| 15 | `sync`         | Counter, Cache | `synchronized`, `LongAdder`, `ConcurrentHashMap`, data races |
+| 16 | `reflection`   | ObjectRenderer | `Class`, `Field`, `Method` — reflection for frameworks, not you |
+| 17 | `webserver`    | Router + NotesServer | JDK `HttpServer`/`HttpClient`, I/O at the edge, port-0 integration test |
+| 18 | `assertj`      | Cart | Fluent assertions, `extracting`, `assertThatThrownBy` |
 
 They can be read in any order; each chapter is self-contained. Chapters 01–04 are the language
-basics, 05–07 build data + behaviour (records → interfaces → maps), and 08–10 are where the
-modern Java style — streams, `Optional`, exceptions as design — really earns its keep.
+basics, 05–07 build data + behaviour (records → interfaces → maps), and 08–12 are where the
+modern Java style — streams, `Optional`, exceptions as design, dependency injection — really
+earns its keep. 13–15 open up concurrency, 16 surprises you with reflection, 17 closes the
+loop with a real HTTP server, and 18 gives the test suite a nicer voice.
 
 ## For readers of Learn Go with Tests
 
@@ -67,18 +75,19 @@ original, the table below maps its chapters onto this course so you can jump str
 | Arrays & slices     | 04 `collections` |
 | Structs, methods & interfaces | 05-06 `structs`, `interfaces` |
 | Maps                | 07 `maps` |
-| (Not in the original) | 08-10 `streams`, `optionals`, `exceptions` (+ `concurrency`, etc. later) |
+| (Not in the original) | 08-12 (modern Java: streams, `Optional`, exceptions, DI, mocking) |
+| Concurrency         | 13-15 `concurrency`, `select`, `sync` |
+| (Not in the original) | 16-18 (reflection, JDK HTTP server, AssertJ) |
 
 ## Roadmap
 
 Chapters still planned:
 
-- **Concurrency** — `CompletableFuture`, virtual threads, `ExecutorService`
-- **Select / Context** — coordinating multiple futures (`CompletableFuture.anyOf`)
-- **Reflection** — `Class`, `Method`, and why you almost never need it
-- **Sync** — `synchronized`, `Lock`, `ConcurrentHashMap`, and why "just add a lock" isn't a design
-- **Real project** — a small HTTP server built test-first (no framework)
-- **AssertJ** — fluent assertions, the modern replacement for raw `assertEquals`
+- **Structured concurrency** — `StructuredTaskScope` and scoped values, the future of
+  coordinating concurrent work
+- **JPMS modules** — the Java Platform Module System and why modules clean up `setAccessible`
+  pains from chapter 16
+- **Benchmarks** — JMH, the JVM's microbenchmarking harness, and how NOT to benchmark Java
 
 Contributions and pull requests welcome.
 

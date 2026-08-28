@@ -110,5 +110,5 @@ gradle test --tests "mocking.CountdownTest"
 **Key takeaway:** never test the slow/fragile thing — test the *contract* it participates in.
 Inject the seam, observe through it, assert the choreography.
 
-That closes the fundamentals arc. Next on the roadmap: concurrency
-(`CompletableFuture`), reflection, and a test-first real-world project.
+That closes the fundamentals arc. Next: [13 — concurrency](../concurrency/README.md) — running
+checks in parallel without waiting on the caller's thread.

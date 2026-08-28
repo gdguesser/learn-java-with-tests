@@ -88,6 +88,6 @@ gradle test --tests "exceptions.*"
 tests like any other behaviour — type, message, and both paths — and your error handling stops
 being an afterthought.
 
-This wraps the core course: language basics (01–04), records + interfaces (05–06), maps (07),
-streams (08), and modern absent/error handling (09–10). Next up on the roadmap: dependency
-injection, mocking, and concurrency. Happy test-driving!
+This wraps the language and design core: basics (01–04), records + interfaces (05–06), maps
+(07), streams (08), and modern absent/error handling (09–10). Next: [11 — dependency
+injection](../di/README.md) — seams that make behaviour observable. Happy test-driving!

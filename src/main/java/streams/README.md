@@ -73,7 +73,7 @@ public static long countDistinct(List<Integer> numbers) {
   `map` runs on fewer elements — performance matters as inputs grow. Tests won't show you this;
   it's a design habit.
 - **Parallel:** `stream().parallel()...` exists, but don't reach for concurrency until a test
-  *proves* you need it (concurrency chapter, roadmap).
+  *proves* you need it — see the concurrency chapter for how to do that properly.
 
 ## Why this matters for interviews
 
