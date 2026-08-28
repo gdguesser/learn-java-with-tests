@@ -4,11 +4,10 @@
 then format them into a table.
 **New ideas:** interface types, `@Override`, behaviour revealed by tests.
 
-## Why interfaces matter in Java more than Go
+## Why interfaces matter
 
-In Go you define the shape of an interface at the *use site*; a type satisfies it implicitly. In
-Java the interface is a *named contract* you must declare. One interface, many implementations —
-`Shape` is the canonical example.
+An interface is a *named contract*: "any object that implements this promises these methods."
+One interface, many implementations — `Shape` is the canonical example.
 
 ```java
 public interface Shape {
@@ -46,8 +45,8 @@ concrete value. That's the moment the record `implements` a contract.
 
 ## Step 2 — a function that doesn't care what it gets
 
-quii's chapter ends with a function that formats any shape without knowing what `area()` does
-underneath. That's your `AreaTable.render`:
+The goal: a function that formats any shape without knowing what `area()` does underneath.
+That's your `AreaTable.render`:
 
 ```java
 public static String render(List<Shape> shapes) {
@@ -77,7 +76,7 @@ void rendersMixedShapesIntoAColumn() {
 
 ## Java-specific notes
 
-- `String.format("%-12s %.1f%n", ...)` is Go's `fmt.Printf` candy: left-align 12 wide, one
+- `String.format("%-12s %.1f%n", ...)` is the printf-style formatter: left-align 12 wide, one
   decimal, platform line separator. If `expected` uses `\n` you may trip on Windows — build it
   with the same `%n` as `render` does (as above).
 - `var` (Java 10+) — `var rectangle = new Rectangle(...)` is legal; but here `Shape rectangle`
@@ -99,6 +98,6 @@ gradle test --tests "interfaces.*"
 
 **Key takeaway:** polymorphism is a *runtime* decision (`shape.area()` dispatches by actual type)
 and an interface is the seam that makes your code testable. You just wrote dependency-free
-polymorphism — the seed of dependency injection (roadmap chapter).
+polymorphism — the seed of dependency injection (chapter 11).
 
 Next: [07 — maps](../maps/README.md) — hash maps and word counting.

@@ -1,26 +1,13 @@
 # 05 — Structs (records)
 
 **Kata:** Rectangle, Circle, Triangle with `perimeter()` and `area()`.
-**New ideas:** records (Java's struct + methods), behaviour-driven method naming, floating-point
-comparison with a delta.
+**New ideas:** records (data + behaviour in one declaration), behaviour-driven method naming,
+floating-point comparison with a delta.
 
-## Go → Java
+## Records: data + behaviour in one line
 
-Go calls it a *struct with a method*:
-
-```go
-type Rectangle struct {
-    Width  float64
-    Height float64
-}
-
-func (r Rectangle) Perimeter() float64 {
-    return 2 * (r.Width + r.Height)
-}
-```
-
-Java's modern equivalent is a **record** — an immutable data type where the compiler gives you
-the constructor, accessors, `equals`, `hashCode` and `toString` for free:
+A **record** is Java's way to declare an immutable data type where the compiler gives you the
+constructor, accessors, `equals`, `hashCode` and `toString` for free:
 
 ```java
 public record Rectangle(double width, double height) {
@@ -35,14 +22,9 @@ public record Rectangle(double width, double height) {
 }
 ```
 
-Compare:
-
-| Go | Java record |
-|----|-------------|
-| `r.Width`, `r.Height` | `width()`, `height()` (accessor, no field access) |
-| struct is mutable | immutable by design |
-| `func (r Rectangle) Perimeter()` | `double perimeter()` inside the record |
-| fields you write yourself | constructor + accessors + `equals`/`hashCode`/`toString` generated |
+No boilerplate: `width` and `height` become constructor parameters, and the accessors are
+`width()` / `height()` — not `getWidth()` / `getHeight()`. Methods that need the data live
+right next to it.
 
 ## Step 1 — write the test first
 
@@ -99,13 +81,7 @@ Same shape: test drives the method, delta compares floats. (Also: `Math.sqrt`, `
 
 ## REFACTOR — parameterize
 
-Three near-identical cases already? Table-test them. The Go:
-
-```go
-cases := []struct{ w, h, expected float64 }{ {10, 5, 30}, ... }
-```
-
-becomes JUnit:
+Three near-identical cases already? Table-test them:
 
 ```java
 @ParameterizedTest(name = "Rectangle({0} x {1}) perimeter = {2}")

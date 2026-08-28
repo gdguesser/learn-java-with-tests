@@ -7,9 +7,6 @@ self-contained package. You read the failing test, implement the minimum code to
 then refactor. The feedback loop is as fast as your test runner — no app to boot, no framework
 magic, just `gradle test`.
 
-> If you're preparing for interviews (Revolut, banks, fintech), this is deliberate practice for the
-> skills those interviews test: clean design, testable code, and fluency with the language itself.
-
 ## How to use this course
 
 1. Read the chapter's `README.md` (in each package directory).
@@ -23,12 +20,12 @@ magic, just `gradle test`.
 # run every chapter
 gradle test
 
-# run a single chapter (mirrors: go test ./hello/)
+# run a single chapter
 gradle test --tests "hello.*"
 ```
 
-In Go you type `go test`; in Java you type `gradle test`. That single command is the loop that
-drives the whole course.
+Practising this way builds the skills that make you fast at designing testable, well-factored
+code — whether you're studying for interviews or shipping a real codebase.
 
 ## Requirements
 
@@ -54,12 +51,15 @@ drives the whole course.
 | 12 | `mocking`      | Countdown | Hand-rolled fakes & spies, testing the choreography not the wait |
 
 They can be read in any order; each chapter is self-contained. Chapters 01–04 are the language
-basics, 05–07 model a Go-flavoured sequence (structs → interfaces → maps), and 08–10 are where
-Java really earns its keep.
+basics, 05–07 build data + behaviour (records → interfaces → maps), and 08–10 are where the
+modern Java style — streams, `Optional`, exceptions as design — really earns its keep.
 
-## How this maps to "Learn Go with Tests"
+## For readers of Learn Go with Tests
 
-| quii chapter        | Here |
+You can work through this course completely standalone. If you are also familiar with the
+original, the table below maps its chapters onto this course so you can jump straight in:
+
+| Learn Go with Tests | Here |
 |---------------------|------|
 | Hello, world        | 01 `hello` |
 | Integers            | 02 `integers` |
@@ -67,20 +67,20 @@ Java really earns its keep.
 | Arrays & slices     | 04 `collections` |
 | Structs, methods & interfaces | 05-06 `structs`, `interfaces` |
 | Maps                | 07 `maps` |
-| (Not in quii)       | 08-10 `streams`, `optionals`, `exceptions` (+ `concurrency`, etc. later) |
+| (Not in the original) | 08-10 `streams`, `optionals`, `exceptions` (+ `concurrency`, etc. later) |
 
 ## Roadmap
 
-Chapters still to write, in quii order:
+Chapters still planned:
 
 - **Concurrency** — `CompletableFuture`, virtual threads, `ExecutorService`
 - **Select / Context** — coordinating multiple futures (`CompletableFuture.anyOf`)
 - **Reflection** — `Class`, `Method`, and why you almost never need it
 - **Sync** — `synchronized`, `Lock`, `ConcurrentHashMap`, and why "just add a lock" isn't a design
-- **Real project** — a small HTTP server built test-first (no framework, like quii's server chapter)
+- **Real project** — a small HTTP server built test-first (no framework)
 - **AssertJ** — fluent assertions, the modern replacement for raw `assertEquals`
 
-Merge requests welcome.
+Contributions and pull requests welcome.
 
 ## Study tips for interviews
 

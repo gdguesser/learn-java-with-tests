@@ -14,9 +14,9 @@ class GreeterTest {
         List<String> sent = new ArrayList<>();
         Greeter greeter = new Greeter(sent::add);
 
-        greeter.greet("Gabriel");
+        greeter.greet("Ada");
 
-        assertEquals(List.of("Hello, Gabriel"), sent);
+        assertEquals(List.of("Hello, Ada"), sent);
     }
 
     @Test

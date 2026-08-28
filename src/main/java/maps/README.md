@@ -1,7 +1,6 @@
 # 07 — Maps
 
-**Kata:** `WordCount.count(sentence)` returns `{word -> occurrences}`, like quii's maps chapter
-but for strings.
+**Kata:** `WordCount.count(sentence)` returns `{word -> occurrences}`.
 **New ideas:** `Map<String, Integer>`, `HashMap`, `merge`, and a streams `groupingBy` refactor.
 
 ## Step 1 — write the test first
@@ -46,23 +45,18 @@ void countsRepeatedWords() {
 counts.merge(word, 1, Integer::sum);
 ```
 
-`Map.merge(key, value, remapFn)` is the idiomatic Java "get-or-put-and-update". The one-liner
-replaces the Go pattern:
-
-```go
-counts[word]++
-```
+`Map.merge(key, value, remapFn)` is the idiomatic Java "get-or-put-and-update" one-liner.
 
 **GREEN.**
 
 ## Step 2 — `Map.of` your test fixtures
 
-`Map.of("the", 1, "quick", 1)` builds an immutable map literal — Java's `map[string]int{...}`.
-Test expectations read as plain data. (Also why repeated tests read `assertEquals(Map.of(...), counts)`.)
+`Map.of("the", 1, "quick", 1)` builds an immutable map literal — no hand-built fixtures.
+Test expectations read as plain data.
 
 ## REFACTOR — streams go both ways
 
-Collection chapters saw loops → streams. Here's the loop-free version, driven by the same tests:
+Chapters 04 and 08 show loops → streams. Here's the loop-free version, driven by the same tests:
 
 ```java
 public static Map<String, Long> countWithStreams(String sentence) {
@@ -72,18 +66,17 @@ public static Map<String, Long> countWithStreams(String sentence) {
 }
 ```
 
-The hard-won `merge` loop becomes `groupingBy(word, counting())`. Two implementations, one
+The hand-written `merge` loop becomes `groupingBy(word, counting())`. Two implementations, one
 contract — your test proves them equal because the test is written against the *behaviour*, not
 the algorithm.
 
 ## Java-specific notes
 
-- Generics recap: `Map<String, Integer>` — keys and values typed. Go's `make(map[string]int)`
-  is `new HashMap<>()`.
+- Generics recap: `Map<String, Integer>` — keys and values typed; `new HashMap<>()` builds it.
 - Use **`new HashMap<>()`** for building; the *interface type* (`Map<...>`) is what you expose.
   That's the interface-first habit from chapter 06 again.
 - `split("\\s+")` breaks on one-or-more whitespace; empty string yields `[""]` — hence the
-  `!word.isBlank()` guard. Edge case found the same way Go found `""`.
+  `!word.isBlank()` guard. Edge cases like this are exactly what extra tests should pin down.
 
 ## Run it
 

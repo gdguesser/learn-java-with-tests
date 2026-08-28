@@ -10,9 +10,9 @@ class HelloTest {
     @Test
     @DisplayName("greets someone by name")
     void greetsByName() {
-        String greeting = Hello.greet("Gabriel");
+        String greeting = Hello.greet("Ada");
 
-        assertEquals("Hello, Gabriel!", greeting);
+        assertEquals("Hello, Ada!", greeting);
     }
 
     @Test

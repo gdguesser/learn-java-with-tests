@@ -4,11 +4,10 @@
 **New ideas:** the `Stream` API, method references, and the three verbs of functional collection
 processing.
 
-## Go has no streams; you do
+## The Stream API
 
-Go's answer to processing slices is loops and, more recently, `slices`/`maps` + generic helpers.
-Java's answer is the **Stream API**: a pipeline of operations, `source → filters/maps → reduce`, that
-reads like the *intent* rather than the mechanism.
+The **Stream API** is a pipeline of operations — `source → filters/maps → reduce` — that reads
+like the *intent* rather than the mechanism.
 
 Every stream exercise is written test-first, so the API is self-explanatory:
 
@@ -54,8 +53,7 @@ public static int sumOfSquares(List<Integer> numbers) {
 }
 ```
 
-`.mapToInt` is the *specialized* stream avoiding boxing — this is the `[]int` equivalent. And
-`sum` is a `reduce` in disguise.
+`.mapToInt` is the *specialized* stream avoiding boxing. And `sum` is a `reduce` in disguise.
 
 ## Step 3 — `distinct` collects
 
@@ -68,19 +66,19 @@ public static long countDistinct(List<Integer> numbers) {
 ## Java-specific notes
 
 - **Method references:** `stream().map(s -> s.length())` can be written `stream().map(String::length)`.
-  Use them where they read cleanly; interviews read them as fluency.
+  Use them where they read cleanly.
 - **`.toList()`** (Java 16+) returns an unmodifiable list; `.collect(Collectors.toList())` is the
   older form. Prefer `.toList()`.
 - **Laziness:** streams are *lazy* (nothing runs until a terminal op). `filter` first means
   `map` runs on fewer elements — performance matters as inputs grow. Tests won't show you this;
   it's a design habit.
-- **Parallel:** `stream().parallel()...` exists, but as quii warns: don't reach for concurrency
-  until a test *proves* you need it (concurrency chapter, roadmap).
+- **Parallel:** `stream().parallel()...` exists, but don't reach for concurrency until a test
+  *proves* you need it (concurrency chapter, roadmap).
 
-## Why Revolut-style interviews love this
+## Why this matters for interviews
 
-Live-coding a correct, readable pipeline (`filter/map/reduce`) in 30 seconds is a huge signal.
-Combine with records (ch. 05) and Optional (ch. 09) and you answer most "write me a function
+Live-coding a correct, readable pipeline (`filter/map/reduce`) in 30 seconds is a strong signal.
+Combine it with records (ch. 05) and Optional (ch. 09) and you answer most "write me a function
 that processes X" questions with one clean chain.
 
 ## Run it

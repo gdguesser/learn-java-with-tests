@@ -17,15 +17,8 @@ public final class Greeter {
 ```
 
 Works. But how do you *test* it? You'd have to capture `System.out` — global mutable state.
-quii's chapter solves this in Go by passing an `io.Writer` in:
-
-```go
-func Greet(writer io.Writer, name string) {
-    fmt.Fprintf(writer, "Hello, %s", name)
-}
-```
-
-Java's equivalent: depend on an *interface you define*, not a concrete sink.
+The solution: depend on *how* you send, not *what* you send to. Define a seam — an interface —
+and pass the sink in.
 
 ## Step 1 — write the test that forces the injection
 
@@ -38,9 +31,9 @@ void sendsTheGreeting() {
     List<String> sent = new ArrayList<>();
     Greeter greeter = new Greeter(sent::add);
 
-    greeter.greet("Gabriel");
+    greeter.greet("Ada");
 
-    assertEquals(List.of("Hello, Gabriel"), sent);
+    assertEquals(List.of("Hello, Ada"), sent);
 }
 ```
 
@@ -54,8 +47,8 @@ public interface Sender {
 }
 ```
 
-A `@FunctionalInterface` is Java's function-typed seam (like Go's `func(string)` params): any
-single-method interface can be supplied by a lambda or method reference.
+A `@FunctionalInterface` is Java's function-typed seam: any single-method interface can be
+supplied by a lambda or method reference.
 
 **RED** (`Greeter` missing) → the honest implementation:
 
@@ -89,7 +82,7 @@ possible — the composition root:
 public final class Application {
     public static void main(String[] args) {
         Greeter greeter = new Greeter(System.out::println);
-        greeter.greet("Gabriel");
+        greeter.greet("Ada");
     }
 }
 ```
@@ -117,14 +110,13 @@ void canCountWithoutCaringAboutWhatsSent() {
 ```
 
 The test asserts how many times — not what was sent. That's a test double with a spy-like
-behaviour before you ever installed Mockito.
+behaviour, which chapter 12 builds into full fakes and spies.
 
 ## Java-specific notes
 
-- **Spring does this for you.** Constructor injection is exactly what Spring Boot calls
-  "dependency injection": you write the interface (`interface`), Spring supplies the
-  implementation (`@Component`/`@Bean`) at the composition root. Interviewers want the *idea*,
-  not the annotations.
+- **Frameworks do this for you.** Constructor injection is exactly what dependency-injection
+  frameworks (e.g. Spring) call "injection": you write the interface, the framework supplies
+  the implementation at the composition root. The *idea* is what matters, not the annotations.
 - `@FunctionalInterface` is a *lint* annotation — a compile error if you add a second abstract
   method. `System.out::println` matches `void send(String)` (println has an overload for
   `String`).

@@ -28,19 +28,19 @@ class HelloTest {
 
     @Test
     void greetsByName() {
-        String greeting = Hello.greet("Gabriel");
+        String greeting = Hello.greet("Ada");
 
-        assertEquals("Hello, Gabriel!", greeting);
+        assertEquals("Hello, Ada!", greeting);
     }
 }
 ```
 
-A few Java reactions to your Go muscle memory:
+A few JUnit facts you'll use every chapter:
 
 - Test **classes** go in `src/test/java/<package>/`, production code in `src/main/java/<package>/`.
 - Tests are plain methods annotated with `@Test`, not functions starting with `Test`.
-- `assertEquals(expected, actual)` — note the order: *expected first*, *actual second*. Go's
-  `t.Errorf` had the same convention and the same reason: the diff reads "wanted X, got Y".
+- `assertEquals(expected, actual)` — note the order: *expected first*, *actual second*. The
+  failure diff reads "wanted X, got Y", so the order keeps the message truthful.
 - Test classes don't need to be `public`; JUnit 5 runs package-private classes happily.
 
 Run it:
@@ -49,9 +49,8 @@ Run it:
 gradle test --tests "hello.HelloTest"
 ```
 
-**RED.** The class `Hello` doesn't exist... the test doesn't even compile. In Go that printed a
-compiler error too. A test that cannot compile is a failing test — you know the behaviour isn't
-there yet.
+**RED.** The class `Hello` doesn't exist... the test doesn't even compile. A test that cannot
+compile is a failing test — you know the behaviour isn't there yet.
 
 ## Step 2 — make it pass
 
@@ -66,7 +65,7 @@ public final class Hello {
     }
 
     public static String greet(String name) {
-        return "Hello, Gabriel!";
+        return "Hello, Ada!";
     }
 }
 ```
@@ -101,13 +100,12 @@ the right to exist**.
 
 ## Java-specific notes
 
-- `String.isBlank()` (Java 11+) — true for `""`, `"   "`, etc. Go's `strings.TrimSpace == ""`.
+- `String.isBlank()` (Java 11+) — true for `""`, `"   "`, etc.
 - `name == null` first: a `null` check must come before calling methods on the reference.
 - `private Hello() {}` — a utility class that should never be instantiated. Java has no
-  package-level functions, so static methods on a final class are the Go `func` equivalent.
-- `assertEquals` with a `String`: fails on *exact* content. In Go you'd often compare
-  `strings.EqualFold` for case-insensitivity; in tests, *always* decide the exact contract you
-  want to lock in.
+  package-level free functions, so static methods on a final class are how you expose them.
+- `assertEquals` with a `String`: fails on *exact* content. In your tests, *always* decide the
+  exact contract you want to lock in.
 
 ## Run it
 

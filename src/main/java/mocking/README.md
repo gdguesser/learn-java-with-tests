@@ -3,12 +3,11 @@
 **Kata:** a `Countdown` that prints `3, 2, 1, Go!` with a one-second pause between numbers —
 tested *without waiting three seconds*.
 **New ideas:** hand-rolled test doubles: a `fake` (RecordingWriter) and a `spy` (RecordingSleeper).
-quii builds the same lesson with `Sleeper` + `SpySleeper`.
 
 ## Why we need doubles
 
 The production countdown sleeps for real (`Thread.sleep`, `Sleeper.sleep`, ...). A test that let
-it sleep would take seconds per run — and worse, would depend on a wall clock. quii's insight:
+it sleep would take seconds per run — and worse, would depend on a wall clock. The insight:
 the *behaviour* to verify is "write line, then sleep, then write next line" — not "actually
 waited". So you inject the seam (chapter 11) and provide a *double* that records instead of
 sleeping.
@@ -111,5 +110,5 @@ gradle test --tests "mocking.CountdownTest"
 **Key takeaway:** never test the slow/fragile thing — test the *contract* it participates in.
 Inject the seam, observe through it, assert the choreography.
 
-That closes the quii "fundamentals" arc. Next on the roadmap: concurrency
+That closes the fundamentals arc. Next on the roadmap: concurrency
 (`CompletableFuture`), reflection, and a test-first real-world project.

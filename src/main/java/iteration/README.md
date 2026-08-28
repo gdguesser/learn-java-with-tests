@@ -1,13 +1,12 @@
 # 03 — Iteration
 
-**Kata:** `Repeater.repeat(text, times)` returns `text` repeated `times` times, like Go's
-`strings.Repeat`.
+**Kata:** `Repeater.repeat(text, times)` returns `text` repeated `times` times.
 **New ideas:** a `for` loop; test-driven discovery that one test isn't enough; refactoring away
 your own code in favour of the standard library.
 
 ## Step 1 — write just enough of a test
 
-Like quii, resist the big design up front. Write the smallest test that fails:
+Resist the big design up front. Write the smallest test that fails:
 
 ```java
 package iteration;
@@ -51,7 +50,7 @@ void repeatsMoreThanOneCharacter() {
 ```
 
 **RED.** Now you can't hard-code five `text`s. Time for the loop — and while you're here,
-notice **why Java has `StringBuilder` and Go doesn't**:
+notice **why the loop uses a `StringBuilder` rather than `+`**:
 
 ```java
 public static String repeat(String text, int times) {
@@ -65,8 +64,8 @@ public static String repeat(String text, int times) {
 
 ## REFACTOR — know the standard library
 
-Java 11 ships `String.repeat` (the Go analogue of which is `strings.Repeat`). Your loop
-*is* that method. Learning to spot "my code already exists in the JDK" is a real skill:
+Java 11 ships `String.repeat`. Your loop *is* that method. Learning to spot "my code already
+exists in the JDK" is a real skill:
 
 ```java
 public static String repeat(String text, int times) {
@@ -80,10 +79,10 @@ language. The tests protected you while you replaced the implementation.
 ## Java-specific notes
 
 - `StringBuilder.append` — `String` is immutable in Java; `text + text + ...` in a loop creates
-  a new string every iteration (O(n²)). `StringBuilder` is the escape hatch (Go's `strings.Builder`).
+  a new string every iteration (O(n²)). `StringBuilder` is the escape hatch.
 - `for (int i = 0; i < times; i++)` is the classic loop. Everything else — `while`, `for-each`,
   `IntStream.range` — has its place; TDD will reveal *why* each exists in later chapters.
-- Edge cases are cheap once the loop exists: `repeatsZeroTimes...` test for `times = 0` is
+- Edge cases are cheap once the loop exists: a `repeatsZeroTimes` test for `times = 0` is
   already covered by the same loop. Add a test anyway — it documents the contract.
 
 ## Run it
@@ -95,4 +94,4 @@ gradle test --tests "iteration.RepeaterTest"
 **Key takeaway:** the second test forced the honest implementation. Don't design in your head;
 write a *slightly different* requirement and let your code evolve under the tests.
 
-Next: [04 — collections](../collections/README.md) — arrays and list sums.
+Next: [04 — collections](../collections/README.md) — lists and sums.
