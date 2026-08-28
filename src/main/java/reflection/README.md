@@ -3,8 +3,10 @@
 **Kata:** an `ObjectRenderer` that turns any object into `field=value` lines — and can call a method by name — without knowing the class at compile time.
 **New ideas:** `Class`, `Field`, `Method`, `setAccessible`, and the honest rule: reflection is for _frameworks_, not your application code.
 
-> **This chapter is a kata.** The reference solution ships in `src/main/java/reflection` — write
-> each step from here first. Two REDs below, and both fix the _next_ test, not the current one.
+> **This chapter is a kata — write the code yourself.** If you're following along inside the
+> _solutions_ repo, the finished class also ships in `src/main/java/reflection` — don't open it
+> yet. Write each step from here first. Two REDs below, and both fix the _next_ test, not the
+> current one.
 
 ## Step 1 — RED: the test names the behaviour
 

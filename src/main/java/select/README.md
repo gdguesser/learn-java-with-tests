@@ -3,8 +3,10 @@
 **Kata:** a `Racer` that returns whichever of two tasks finishes first — and fails loudly if neither does in time.
 **New ideas:** `CompletableFuture.anyOf`, timeouts with `get(long, TimeUnit)`, and turning a "might hang forever" into a tested failure.
 
-> **This chapter is a kata.** The reference solution ships in `src/main/java/select` — write the
-> code from the steps below first and run the tests. The second RED below is why timeouts exist.
+> **This chapter is a kata — write the code yourself.** If you're following along inside the
+> _solutions_ repo, the finished class also ships in `src/main/java/select` — don't open it yet.
+> Write the code from the steps below first and run the tests. The second RED below is why
+> timeouts exist.
 
 ## The pattern: the caller doesn't know who wins
 

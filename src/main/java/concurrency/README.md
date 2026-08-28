@@ -3,9 +3,10 @@
 **Kata:** a `WebsiteChecker` that checks a list of URLs and reports which respond — checking them all at once.
 **New ideas:** `ExecutorService`, `Future`, `CompletableFuture`, virtual threads — and why the loop that "looks right" isn't actually parallel.
 
-> **This chapter is a kata.** The reference solution ships in `src/main/java/concurrency` — write
-> each step from here first, run the tests, and watch the failures. The test in Step 1 is the
-> hard part; the rest is the loop.
+> **This chapter is a kata — write the code yourself.** If you're following along inside the
+> _solutions_ repo, the finished class also ships in `src/main/java/concurrency` — don't open it
+> yet. Write each step from here first, run the tests, and watch the failures. The test in Step 1
+> is the hard part; the rest is the loop.
 
 ## The problem: checking sites one by one
 

@@ -4,8 +4,10 @@
 **Kata 2:** a `Cache` where a given key is loaded exactly once, even when 8 threads ask for it at the same moment.
 **New ideas:** data races, `synchronized`, `LongAdder`, `ConcurrentHashMap` — and why "just add a lock" is not a design.
 
-> **Both are katas.** Reference solutions ship in `src/main/java/sync` — write your own, run the
-> tests, and expect the REDs here to be _non-deterministic_. That uncertainty _is_ the lesson.
+> **Both are katas — write the code yourself.** If you're following along inside the _solutions_
+> repo, the finished classes also ship in `src/main/java/sync` — don't open them yet. Write your
+> own, run the tests, and expect the REDs here to be _non-deterministic_. That uncertainty _is_
+> the lesson.
 
 ## Kata 1 — Step 1: the test that wants to break
 

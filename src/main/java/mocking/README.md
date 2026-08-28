@@ -4,8 +4,9 @@
 tested _without waiting three seconds_.
 **New ideas:** hand-rolled test doubles: a `fake` (RecordingWriter) and a `spy` (RecordingSleeper).
 
-> **This chapter is a kata.** The reference solution ships in `src/main/java/mocking` — don't open
-> it yet. Write the code from the steps, run the tests, and let the failures drive you.
+> **This chapter is a kata — write the code yourself.** If you're following along inside the
+> _solutions_ repo, the finished class also ships in `src/main/java/mocking` — don't open it yet.
+> Write the code from the steps, run the tests, and let the failures drive you.
 
 ## Why we need doubles
 

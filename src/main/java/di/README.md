@@ -4,9 +4,9 @@
 **New ideas:** constructor injection, a `@FunctionalInterface`, the composition root, and why in
 Java "inject" is just "pass a dependency in".
 
-> **This chapter is a kata like the others.** The reference solution ships in `src/main/java/di`,
-> but don't read it yet — type the code from the steps below and run the tests as you go.
-> The failing runs are the point.
+> **This chapter is a kata — write the code yourself.** If you're following along inside the
+> _solutions_ repo, the finished class also ships in `src/main/java/di` — don't open it yet.
+> Type the code from the steps below and run the tests as you go. The failing runs are the point.
 
 ## The problem with `System.out.println`
 

@@ -3,8 +3,9 @@
 **Kata:** a `Cart` of `CartItem`s asserted with AssertJ's fluent style — plus one earlier chapter's test converted.
 **New ideas:** `assertThat(x).isEqualTo(...)`, `.hasSize(...)`, `.extracting(...)`, `assertThatThrownBy` — assertions that read like sentences and fail with a diff that tells the story.
 
-> **This chapter is a kata.** Reference solutions ship in `src/main/java/assertj`. The RED below
-> shows what JUnit-style numbers hide and AssertJ's diff reveals.
+> **This chapter is a kata — write the code yourself.** If you're following along inside the
+> _solutions_ repo, the finished classes also ship in `src/main/java/assertj` — don't open them
+> yet. The RED below shows what JUnit-style numbers hide and AssertJ's diff reveals.
 
 ## Why a whole chapter for assertions?
 

@@ -32,6 +32,15 @@ code — whether you're studying for interviews or shipping a real codebase.
 
 ## Getting started
 
+Two repos, one course:
+
+- **[/gdguesser/learn-java-with-tests-starter](https://github.com/gdguesser/learn-java-with-tests-starter)**
+  — a _blank_ template: Gradle, JUnit 5 and AssertJ wired, no source. You create each chapter's
+  package yourself. **This is the recommended start** — reading tests isn't learning to write
+  them.
+- **This repo** — the complete course: all 18 chapters written and tested, plus every
+  walkthrough. Use it as the reference to compare against, and as the "book" you read.
+
 You need exactly two things: **JDK 21** and **git**. The Gradle wrapper does the rest — no
 separate Gradle install.
 
@@ -50,17 +59,25 @@ No Java, or an older version? Pick one:
 - **Windows**: `winget install EclipseAdoptium.Temurin.21.JDK`
 - **IntelliJ IDEA** can download and manage a JDK for you from its project settings.
 
-### 2. Clone and run the whole course
+### 2. Clone — the blank template (recommended)
 
 ```bash
-git clone https://github.com/gdguesser/learn-java-with-tests.git
-cd learn-java-with-tests
+git clone https://github.com/gdguesser/learn-java-with-tests-starter.git
+cd learn-java-with-tests-starter
 ./gradlew test
 ```
 
-The first run downloads Gradle and the dependencies, so give it a few minutes. You should end
-with **BUILD SUCCESSFUL** and all tests green. On Windows use `.\gradlew.bat test` (or run the
-tests from your IDE).
+The first run downloads Gradle and the dependencies, so give it a few minutes. You end with
+**BUILD SUCCESSFUL** and no tests yet — your harness works. On Windows use `.\gradlew.bat test`
+(or run the tests from your IDE).
+
+Then start [chapter 01](src/main/java/hello/README.md) (or read it at
+https://guesser.dev/tdd/hello/): create `src/test/java/hello/HelloTest.java` and
+`src/main/java/hello/Hello.java` yourself, and watch the RED→GREEN loop happen on your machine.
+
+> Want the whole course already written and tested instead? Clone _this_ repo instead:
+> `git clone https://github.com/gdguesser/learn-java-with-tests.git` — all 18 chapters pass
+> immediately; each chapter README in `src/main/java/<chapter>/` is the walkthrough.
 
 ### 3. Run just one chapter
 
@@ -74,20 +91,23 @@ installing Gradle.
 
 ### 4. How the files map to chapters
 
-- `src/main/java/<chapter>/` — the reference solution for that chapter.
-- `src/test/java/<chapter>/` — the tests. They are the _spec_: the RED, the proofs.
-- `src/main/java/<chapter>/README.md` — the walkthrough to follow.
+- **In the template:** `/src/main/java/<chapter>/` and `/src/test/java/<chapter>/` don't exist
+  until _you_ create them. Either package standing alone is a complete chapter.
+- **In this repo:** `src/main/java/<chapter>/` is the reference solution, `src/test/java/<chapter>/`
+  the tests (the _spec_: the RED, the proofs), and `src/main/java/<chapter>/README.md` the
+  walkthrough.
 
 ### 5. Practice it like a kata
 
-The loop only trains you if _you_ write the code. Two ways to use the repo:
+The loop only trains you if _you_ write the code:
 
-- **First pass:** follow each README, typing the tests and classes yourself. When a chapter is
-  done, compare against the reference: `git diff src/main/java/<chapter>`. Your code doesn't
-  need to match — it needs to pass the same tests.
-- **Later passes (re-typing a chapter clean):** reset the solution first so you can't peek —
-  `git checkout -- src/main/java/<chapter>` wipes it back to nothing on its own branch, or keep
-  a `practice` branch that you `git reset` between sessions. The tests stay either way.
+- **Template users:** that's the default — the scaffolding is empty. When a chapter is green,
+  compare it against the equivalent package in
+  [this repo](https://github.com/gdguesser/learn-java-with-tests) (or the chapter's page on
+  https://guesser.dev/tdd/). Your code doesn't need to match — it needs to pass the same tests.
+- **This repo:** reset a chapter before re-typing it so you can't peek —
+  `git checkout -- src/main/java/<chapter>` on its own branch, or keep a `practice` branch you
+  `git reset` between sessions. The tests stay either way.
 
 ### 6. Editors
 

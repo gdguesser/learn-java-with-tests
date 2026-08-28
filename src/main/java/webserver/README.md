@@ -3,8 +3,9 @@
 **Kata:** a tiny server that answers `GET /` and `GET /notes` and 404s everything else — over real HTTP, with no framework.
 **New ideas:** the JDK's built-in `HttpServer` and `HttpClient`, keeping I/O at the edge, and a test that needs no fixed port, no daemons, and no network.
 
-> **This chapter is a kata.** Reference solutions ship in `src/main/java/webserver` — write the
-> Router first; the RED below catches a router that says "no" to everything.
+> **This chapter is a kata — write the code yourself.** If you're following along inside the
+> _solutions_ repo, the finished classes also ship in `src/main/java/webserver` — don't open them
+> yet. Write the Router first; the RED below catches a router that says "no" to everything.
 
 ## Step 1 — RED: write the routing test first (no sockets)
 
